@@ -24,6 +24,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;600&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+{%- if heroImages %}
+<link rel="preload" as="image" href="/assets/scene-desktop.webp" media="(min-width: 701px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/scene-mobile.webp" media="(max-width: 700px)" fetchpriority="high">
+{%- endif %}
 {%- if jsonld %}
 <script type="application/ld+json">{{ jsonld | json | safe }}</script>
 {%- endif %}

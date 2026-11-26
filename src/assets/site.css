@@ -170,7 +170,7 @@ input[type=range]{width:100%;accent-color:var(--rani);min-height:30px}
 .scene{position:relative;isolation:isolate;
   background:
     linear-gradient(180deg,rgba(20,8,14,.55) 0%,rgba(20,8,14,.15) 35%,rgba(20,8,14,.55) 78%,var(--night) 100%),
-    url("scene-desktop.webp") center 40%/cover no-repeat,
+    url("scene-desktop.webp") center 30%/cover no-repeat,
     radial-gradient(ellipse 60% 45% at 50% 38%,rgba(255,176,80,.28),transparent 70%),
     radial-gradient(ellipse 30% 30% at 12% 20%,rgba(255,220,150,.18),transparent 70%),
     linear-gradient(180deg,#2c3f3a 0%,#22302d 62%,#3a2316 62%,#24160e 100%)}
@@ -214,3 +214,8 @@ input[type=range]{width:100%;accent-color:var(--rani);min-height:30px}
 .fs-btn{min-height:48px;min-width:72px;padding:8px 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(20,8,14,.7);color:#fff;font:600 16px/1 var(--body);backdrop-filter:blur(6px);cursor:pointer}
 .fs-btn:hover{background:rgba(214,36,110,.85)}
 @media(prefers-reduced-motion:reduce){.screen.is-fs .fs-bar{transition:none}}
+
+/* room shows around the set on wide screens */
+@media(min-width:1100px){.den .den-stage{max-width:1040px}}
+.scene .tv{box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -6px 14px rgba(0,0,0,.6),0 40px 80px rgba(0,0,0,.7),0 0 120px rgba(255,170,80,.12)}
+.scene .hint{color:#d9c3b0;text-shadow:0 1px 3px #000}
