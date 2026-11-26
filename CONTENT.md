@@ -27,7 +27,7 @@ Rules that keep the site AdSense-safe and useful:
 - If a piece tells readers to watch something on the TV, set `streamLinked: true` (ads switch off for that page).
 
 ## Analytics events (GA4)
-Sent only after the visitor accepts analytics: `page_view` (automatic), `channel_select`, `band_change`, `guide_open`, `tune_in_click`, `tv_power_on/off`, `playback_start`, `playback_error`, `search` (term trimmed to 40 chars), `favorite_add/remove`, `watch_progress` (every 60 s of visible playback), `ad_slot_view` (filled ad at least half visible, only with ads consent).
+Sent only after the visitor accepts analytics: `page_view` (automatic), `channel_select`, `band_change`, `guide_open`, `tune_in_click`, `tv_power_on/off`, `playback_start`, `playback_error`, `search` (term trimmed to 40 chars), `favorite_add/remove`, `watch_progress` (every 60 s of visible playback), `fullscreen_enter`, `ad_slot_view` (filled ad at least half visible, only with ads consent).
 Register `channel_name`, `band`, `slot` and `reason` as custom dimensions in GA4 to report on them.
 
 ## Turning on ads: checklist

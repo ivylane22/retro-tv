@@ -7,7 +7,7 @@
     channel_select: "channelSelect", band_change: "channelSelect", guide_open: "channelSelect", tune_in_click: "channelSelect",
     playback_start: "playback", playback_error: "playback", tv_power_on: "playback", tv_power_off: "playback",
     search: "search", favorite_add: "favorites", favorite_remove: "favorites",
-    watch_progress: "engagement", ad_slot_view: "adSlotViews",
+    watch_progress: "engagement", fullscreen_enter: "engagement", ad_slot_view: "adSlotViews",
   };
 
   function load() {

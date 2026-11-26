@@ -28,6 +28,11 @@ jsonld:
         <div class="msg" id="msg"></div>
         <div class="osd hide" id="osd"><div class="num" id="osdNum"></div><div class="name" id="osdName"></div><div class="grp" id="osdGrp"></div></div>
         <div class="fx"></div><div class="glare"></div>
+        <div class="fs-bar" id="fsBar" aria-label="Full screen controls">
+          <button type="button" class="fs-btn" id="fsDown" aria-label="Channel down">CH &#9660;</button>
+          <button type="button" class="fs-btn" id="fsUp" aria-label="Channel up">CH &#9650;</button>
+          <button type="button" class="fs-btn" id="fsExit" aria-label="Exit full screen">&#10005; Exit</button>
+        </div>
       </div>
       <div class="brand"><span class="brand-name">SUPER COLOUR <b>92</b></span><span class="stripe" aria-hidden="true"></span><span class="led" id="led"></span></div>
     </div>
@@ -42,10 +47,11 @@ jsonld:
       <button class="btn fav full" id="fav" aria-pressed="false">&#9734; Favourite</button>
       <label class="chk full"><input type="checkbox" id="skip" checked> Skip dead channels</label>
       <div class="row full"><button class="btn power" id="power">Power</button><button class="btn" id="guideBtn">Guide</button></div>
+      <button class="btn full fsbtn" id="fsBtn" aria-label="Full screen">&#x26F6; Full screen</button>
       <div class="status full" id="status" role="status">Press Power to warm up the set.</div>
     </div>
   </div>
-  <p class="hint">Keys: &#8593;/&#8595; channel, G guide, F favourite, M mute, P power, R random</p>
+  <p class="hint">Keys: &#8593;/&#8595; channel, G guide, F full screen, S favourite, M mute, P power, R random</p>
   {% adSlot "belowTv", monetizable, monetization %}
 </section>
 </div>

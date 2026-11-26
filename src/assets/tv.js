@@ -199,6 +199,34 @@ function toggleFav(c){if(!c)return;const k=norm(c.name);const adding=!favs.has(k
   track(adding?'favorite_add':'favorite_remove',{channel_name:c.name});const keep=chans[idx];buildBandsKeep(keep);updateFav();setStatus((adding?'Saved ':'Removed ')+c.name+(adding?' to Favourites':' from Favourites'))}
 function buildBandsKeep(keep){const b=band;buildBands();const list=b==='Favourites'&&!all.some(isFav)?'All':b;setBand(list,0);const i=keep?chans.indexOf(keep):-1;if(i>-1)idx=i;renderList()}
 $('fav').onclick=()=>{if(chans[idx])toggleFav(chans[idx])};
+/* ---------- full screen ----------
+   Fullscreens the whole screen element so scanlines, OSD and static stay. Phones that can't fullscreen
+   an element (iPhone Safari) fall back to the native video player, which drops the retro overlay. */
+const scr=$('screen'),fsBar=$('fsBar');let fsHide=null;
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const canElFs=!!(scr.requestFullscreen||scr.webkitRequestFullscreen);
+function showFsBar(){scr.classList.add('fs-show');clearTimeout(fsHide);fsHide=setTimeout(()=>scr.classList.remove('fs-show'),3000)}
+async function toggleFull(){
+  if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  try{
+    if(canElFs){await (scr.requestFullscreen||scr.webkitRequestFullscreen).call(scr);
+      try{await screen.orientation.lock('landscape')}catch(e){}}
+    else if(video.webkitEnterFullscreen&&video.readyState>0){video.webkitEnterFullscreen()}
+    else{setStatus(on?'Full screen works once a channel is playing.':'Press Power first, then go full screen.');return}
+    track('fullscreen_enter',{channel_name:(chans[idx]||{}).name||'',band});
+  }catch(e){setStatus('Full screen is not available in this browser.')}
+}
+const onFsChange=()=>{const f=!!fsEl();scr.classList.toggle('is-fs',f);$('fsBtn').setAttribute('aria-pressed',f);if(f)showFsBar();else{try{screen.orientation.unlock()}catch(e){}}};
+document.addEventListener('fullscreenchange',onFsChange);document.addEventListener('webkitfullscreenchange',onFsChange);
+$('fsBtn').onclick=toggleFull;$('fsExit').onclick=e=>{e.stopPropagation();toggleFull()};
+$('fsUp').onclick=e=>{e.stopPropagation();deadRun=0;tune(idx+1,1);showFsBar()};
+$('fsDown').onclick=e=>{e.stopPropagation();deadRun=0;tune(idx-1,-1);showFsBar()};
+scr.addEventListener('dblclick',toggleFull);
+scr.addEventListener('pointermove',()=>{if(fsEl())showFsBar()});
+scr.addEventListener('click',()=>{if(fsEl())showFsBar()});
+/* swipe up/down in full screen changes channel */
+let sy=null;scr.addEventListener('touchstart',e=>{if(fsEl())sy=e.touches[0].clientY},{passive:true});
+scr.addEventListener('touchend',e=>{if(sy===null)return;const d=e.changedTouches[0].clientY-sy;sy=null;if(Math.abs(d)>60){deadRun=0;d<0?tune(idx+1,1):tune(idx-1,-1);showFsBar()}},{passive:true});
 $('power').onclick=power;
 $('up').onclick=()=>{deadRun=0;tune(idx+1,1)};
 $('down').onclick=()=>{deadRun=0;tune(idx-1,-1)};
@@ -224,7 +252,8 @@ document.addEventListener('keydown',e=>{
   if(k==='arrowup'){e.preventDefault();deadRun=0;tune(idx+1,1)}
   else if(k==='arrowdown'){e.preventDefault();deadRun=0;tune(idx-1,-1)}
   else if(k==='g')openGuide();
-  else if(k==='f'&&chans[idx])toggleFav(chans[idx]);
+  else if(k==='s'&&chans[idx])toggleFav(chans[idx]);
+  else if(k==='f')toggleFull();
   else if(k==='p')power();
   else if(k==='m'){video.muted=!video.muted;setStatus(video.muted?'Muted':'Sound on')}
   else if(k==='r'&&chans.length){deadRun=0;tune(Math.random()*chans.length|0)}

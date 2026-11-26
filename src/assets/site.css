@@ -202,3 +202,15 @@ input[type=range]{width:100%;accent-color:var(--rani);min-height:30px}
 .msg{white-space:pre-line;font-family:var(--display);font-size:clamp(20px,3.4vw,36px);background:rgba(10,30,70,.0)}
 @media(max-width:820px){.antenna{left:30%}.doily{left:14%;right:40%}}
 @media(prefers-reduced-motion:reduce){.den-tag{transition:none}}
+
+/* ---------- full screen ---------- */
+.btn.fsbtn{background:linear-gradient(180deg,#3b3b40,#25252a);color:#f5e9dd;box-shadow:0 3px 0 #000}
+.fs-bar{display:none}
+.screen.is-fs{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh;height:100dvh;box-shadow:none;background:#000}
+.screen.is-fs .osd{left:4%;top:5%}
+.screen.is-fs .fs-bar{display:flex;gap:10px;position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);opacity:0;transition:opacity .25s;pointer-events:none;z-index:5}
+.screen.is-fs.fs-show .fs-bar{opacity:1;pointer-events:auto}
+.screen.is-fs:not(.fs-show){cursor:none}
+.fs-btn{min-height:48px;min-width:72px;padding:8px 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(20,8,14,.7);color:#fff;font:600 16px/1 var(--body);backdrop-filter:blur(6px);cursor:pointer}
+.fs-btn:hover{background:rgba(214,36,110,.85)}
+@media(prefers-reduced-motion:reduce){.screen.is-fs .fs-bar{transition:none}}
