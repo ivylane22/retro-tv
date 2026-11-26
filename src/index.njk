@@ -14,10 +14,14 @@ jsonld:
   name: "Retro Bollywood TV"
   url: "https://ivylane22.github.io/retro-tv/"
 ---
+<div class="scene">
 <section class="den-stage" aria-label="Retro TV">
-  <h1 class="den-title">Switch on. <span>Flip through Hindi TV like it's 1996.</span></h1>
+  <div class="scene-bar"><span><time id="clock">--:--</time> <span class="dot" aria-hidden="true"></span> Hindi channels on air</span><a class="pill" href="/articles/">Archive</a></div>
+  <h1 class="den-title"><span class="hi" lang="hi">रंगीन टीवी</span><span class="en">Retro Bollywood TV</span></h1>
+  <p class="den-tag" lang="hi" id="tagline">छत पर जाओ, एंटीना घुमाओ!</p>
   <div class="tv">
-    <div class="cabinet">
+    <div class="antenna" aria-hidden="true"><i></i><i></i></div>
+    <div class="cabinet"><div class="doily" aria-hidden="true"></div>
       <div class="screen off" id="screen">
         <video id="video" playsinline></video>
         <canvas id="noise" width="160" height="120"></canvas>
@@ -44,6 +48,7 @@ jsonld:
   <p class="hint">Keys: &#8593;/&#8595; channel, G guide, F favourite, M mute, P power, R random</p>
   {% adSlot "belowTv", monetizable, monetization %}
 </section>
+</div>
 
 <div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guide-h">
   <div class="sheet">
@@ -55,6 +60,14 @@ jsonld:
   </div>
 </div>
 
+<script>
+{
+  const c=document.getElementById('clock'),t=document.getElementById('tagline');
+  const tick=()=>{c.textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,15000);
+  const lines=['छत पर जाओ, एंटीना घुमाओ!','रविवार सुबह की यादें','रुकावट के लिए खेद है','आज रात की फ़िल्म ज़रूर देखिए'];let i=0;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{t.classList.add('fade');setTimeout(()=>{i=(i+1)%lines.length;t.textContent=lines[i];t.classList.remove('fade')},400)},6000);
+}
+</script>
 <script>window.RBTV_BLOCK={{ blocklist | json | safe }};if(new URLSearchParams(location.search).get("tune"))document.addEventListener("DOMContentLoaded",()=>{const s=document.getElementById("status");if(s)s.textContent="Press Power to tune in."});</script>
 <section class="den-more band-paper">
   <div class="den-more-in">

@@ -163,3 +163,42 @@ input[type=range]{width:100%;accent-color:var(--rani);min-height:30px}
 .foot-note{font-size:13px;margin:0;color:#a78b98}
 
 @media(prefers-reduced-motion:reduce){.screen.boot video,.screen.boot canvas,.screen.off::after{animation:none}.dial i{transition:none}}
+
+/* ---------- scene: a 1990s living room at night, TV in the middle ----------
+   Drop scene-desktop.webp (2400x1350) and scene-mobile.webp (1080x1920) into src/assets/.
+   Until then the CSS-painted room below shows. */
+.scene{position:relative;isolation:isolate;
+  background:
+    linear-gradient(180deg,rgba(20,8,14,.55) 0%,rgba(20,8,14,.15) 35%,rgba(20,8,14,.55) 78%,var(--night) 100%),
+    url("scene-desktop.webp") center 40%/cover no-repeat,
+    radial-gradient(ellipse 60% 45% at 50% 38%,rgba(255,176,80,.28),transparent 70%),
+    radial-gradient(ellipse 30% 30% at 12% 20%,rgba(255,220,150,.18),transparent 70%),
+    linear-gradient(180deg,#2c3f3a 0%,#22302d 62%,#3a2316 62%,#24160e 100%)}
+@media(max-width:700px){.scene{background:
+    linear-gradient(180deg,rgba(20,8,14,.6) 0%,rgba(20,8,14,.2) 30%,rgba(20,8,14,.6) 80%,var(--night) 100%),
+    url("scene-mobile.webp") center top/cover no-repeat,
+    radial-gradient(ellipse 80% 40% at 50% 35%,rgba(255,176,80,.28),transparent 70%),
+    linear-gradient(180deg,#2c3f3a 0%,#22302d 60%,#3a2316 60%,#24160e 100%)}}
+.den .den-stage{padding-top:14px}
+.scene-bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#e9d9c6;margin-bottom:8px}
+.scene-bar .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc6a;box-shadow:0 0 8px #3ddc6a;margin:0 6px 1px 8px}
+.pill{color:#f5e9dd;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;background:rgba(0,0,0,.25);backdrop-filter:blur(6px);min-height:40px;display:inline-flex;align-items:center}
+.den-title{text-align:center;margin:6px 0 4px;color:#fff}
+.den-title .hi{display:block;font:400 clamp(48px,9vw,96px)/1 var(--display);text-shadow:0 4px 24px rgba(0,0,0,.6),0 0 30px rgba(244,165,28,.25)}
+.den-title .en{display:block;font:600 clamp(13px,1.6vw,16px)/1 var(--body);letter-spacing:.45em;text-transform:uppercase;color:#f3dcc0;margin-top:10px}
+.den-title .en::after{content:"";display:block;width:64px;height:3px;margin:12px auto 0;border-radius:2px;background:linear-gradient(90deg,var(--rani),var(--marigold))}
+.den-tag{text-align:center;color:#ffe3b0;margin:0 0 26px;font-size:17px;transition:opacity .4s;min-height:1.6em}
+.den-tag.fade{opacity:0}
+.tv{position:relative;margin-top:46px}
+.antenna{position:absolute;left:38%;top:-44px;width:120px;height:50px;pointer-events:none}
+.antenna::after{content:"";position:absolute;left:44px;bottom:-4px;width:32px;height:14px;border-radius:16px 16px 4px 4px;background:linear-gradient(#555,#222)}
+.antenna i{position:absolute;bottom:4px;left:58px;width:3px;height:60px;background:linear-gradient(#ddd,#888);border-radius:2px;transform-origin:bottom center}
+.antenna i:first-child{transform:rotate(-38deg)}.antenna i:last-child{transform:rotate(32deg)}
+.antenna i::before{content:"";position:absolute;top:-4px;left:-2px;width:7px;height:7px;border-radius:50%;background:#ccc}
+.doily{position:absolute;left:22%;right:48%;top:-9px;height:20px;border-radius:4px 4px 0 0;pointer-events:none;
+  background:radial-gradient(circle at 10px 22px,#f4efe6 9px,transparent 10px) 0 0/20px 22px repeat-x,linear-gradient(#f4efe6,#f4efe6) 0 0/100% 12px no-repeat;
+  opacity:.92;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35))}
+.cabinet{position:relative}
+.msg{white-space:pre-line;font-family:var(--display);font-size:clamp(20px,3.4vw,36px);background:rgba(10,30,70,.0)}
+@media(max-width:820px){.antenna{left:30%}.doily{left:14%;right:40%}}
+@media(prefers-reduced-motion:reduce){.den-tag{transition:none}}

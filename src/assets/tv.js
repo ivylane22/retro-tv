@@ -77,7 +77,7 @@ async function loadPlaylist(url){
     buildBands();
     setStatus(all.length.toLocaleString()+' Hindi and Indian channels'+(location.protocol==='https:'?' (secure streams only)':''));
     return true;
-  }catch(e){setStatus('Could not load playlist: '+e.message);showMsg('NO PLAYLIST');return false}
+  }catch(e){setStatus('Could not load playlist: '+e.message);showMsg('प्रसारण बंद है\nNo playlist');return false}
 }
 function buildBands(){
   const counts={};all.forEach(c=>c.bands.forEach(g=>counts[g]=(counts[g]||0)+1));
@@ -136,8 +136,8 @@ function tune(i,dir=1){
   const fail=why=>{
     if(chans[idx]!==c)return;
     dead.add(c.url);renderListMarks();track('playback_error',{channel_name:c.name,reason:String(why).slice(0,40)});
-    if($('skip').checked&&deadRun<25){deadRun++;showMsg('NO SIGNAL');tuneTimer=setTimeout(()=>tune(idx+dir,dir),700)}
-    else{deadRun=0;showMsg('NO SIGNAL');setStatus(c.name+': '+why)}
+    if($('skip').checked&&deadRun<25){deadRun++;showMsg('रुकावट के लिए खेद है\nSorry for the interruption');tuneTimer=setTimeout(()=>tune(idx+dir,dir),700)}
+    else{deadRun=0;showMsg('रुकावट के लिए खेद है\nSorry for the interruption');setStatus(c.name+': '+why)}
   };
   failCur=why=>{if(video.getAttribute('src')===c.url)fail(why)};
   tuneTimer=setTimeout(()=>fail('timed out'),TUNE_TIMEOUT);
