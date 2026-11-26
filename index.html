@@ -108,26 +108,51 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:30px}
     <div class="row" style="align-items:center"><h2 style="flex:1">TV GUIDE</h2><button class="btn" id="closeGuide" style="flex:0 0 90px">Close</button></div>
     <input type="search" id="q" placeholder="Search channels" autocomplete="off">
     <ul class="list" id="list"></ul>
-    <details><summary class="status">Playlist source</summary>
-      <input type="url" id="src" style="margin-top:8px">
-      <div class="row" style="margin-top:8px"><button class="btn" id="loadSrc">Load playlist</button></div>
-      <p class="status">Any M3U works, for example a category list like https://iptv-org.github.io/iptv/categories/classic.m3u</p>
-    </details>
+    <p class="status">Hindi and Indian channels only, from the iptv-org Hindi playlist.</p>
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.19/dist/hls.min.js"></script>
 <script>
 {
-const DEFAULT_SRC='https://iptv-org.github.io/iptv/index.m3u';
+/* ---------- content policy: Hindi / Indian TV only ----------
+   Source is iptv-org's Hindi-language playlist (not the worldwide index).
+   On top of that, every channel must pass isAllowed() below. There is no
+   user-facing way to load another playlist, so the filter cannot be bypassed. */
+const SRC='https://iptv-org.github.io/iptv/languages/hin.m3u';
+const BANDS=[ /* friendly band -> iptv-org group-titles */
+  ['Entertainment',['Entertainment','General','Undefined','Culture','Family','Series','Comedy']],
+  ['Bollywood Movies',['Movies','Classic']],
+  ['Music',['Music']],
+  ['Kids',['Kids','Animation']],
+  ['News',['News','Legislative']],
+  ['Devotional',['Religious']]];
+const ALLOWED_GROUPS=new Set(BANDS.flatMap(b=>b[1]));
+/* channels registered outside India are only kept for these groups (StarPlus UK, Colors MENA, Hindi cartoons) */
+const ABROAD_OK=new Set(['Entertainment','Movies','Classic','Music','Kids','Animation','Comedy']);
+/* not Hindi/Indian programming even though tagged Hindi: dubbed foreign feeds, Urdu/Kashmiri/Punjabi diaspora */
+const DENY=/russia|romania|urdu|kashir|apna punjab|\bpunjab(i)? tv\b/i;
+/* well-known Hindi brands are sorted to the top of each band */
+const STAR=/^(star ?plus|star bharat|colou?rs|zee|sony|sab|&tv|dd national|9xm|b4u|zing|mtv|dangal|shemaroo|goldmines|aaj tak|abp news|india tv|ndtv india|news18 india)/i;
+const country=id=>((id||'').match(/\.([a-z]{2})(@|$)/)||[])[1]||'';
+function isAllowed(c){
+  if(DENY.test(c.name))return false;
+  const gs=c.groups;
+  if(!gs.some(g=>ALLOWED_GROUPS.has(g)))return false;      /* drops sports, shopping, business, lifestyle, etc. */
+  if(gs.some(g=>/xxx|adult|sports|shop/i.test(g)))return false;
+  const cc=country(c.id);
+  if(cc==='in')return true;
+  if(!cc)return gs.every(g=>g!=='Undefined');               /* unknown origin: needs a real category */
+  return gs.some(g=>ABROAD_OK.has(g));                      /* abroad: entertainment only, no foreign news or religion */
+}
+const bandOf=c=>BANDS.filter(b=>c.groups.some(g=>b[1].includes(g))).map(b=>b[0]);
 const TUNE_TIMEOUT=12000;
 const $=id=>document.getElementById(id);
 const screen=$('screen'),video=$('video'),cv=$('noise'),ctx=cv.getContext('2d'),msg=$('msg'),osd=$('osd');
-const store={get(k,d){try{const v=localStorage.getItem('rtv:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('rtv:'+k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem('rtv2:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('rtv2:'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-let failCur=null,all=[],band='All',chans=[],idx=0,on=false,hls=null,tuneTimer=null,osdTimer=null,noiseRaf=0,audio=null,noiseGain=null,dead=new Set(),deadRun=0,src=store.get('src',DEFAULT_SRC);
-$('src').value=src;
+let failCur=null,all=[],band='All',chans=[],idx=0,on=false,hls=null,tuneTimer=null,osdTimer=null,noiseRaf=0,audio=null,noiseGain=null,dead=new Set(),deadRun=0;
 video.volume=store.get('vol',0.7);$('vol').value=video.volume;
 $('skip').checked=store.get('skip',true);
 
@@ -145,12 +170,13 @@ function parseM3U(text){
     else if(cur){
       const url=l;const g=cur.groups.join(' ').toLowerCase();
       const ok=/^https?:\/\//.test(url)&&!(httpsOnly&&url.startsWith('http:'))&&!/xxx|adult/.test(g);
-      const key=cur.id||cur.name;
-      if(ok&&!seen.has(key)){seen.add(key);out.push({...cur,url})}
+      const key=(cur.id||cur.name).split('@')[0].toLowerCase();
+      const ch={...cur,url};
+      if(ok&&!seen.has(key)&&isAllowed(ch)){seen.add(key);ch.bands=bandOf(ch);out.push(ch)}
       cur=null;
     }
   }
-  return out;
+  return out.sort((a,b)=>(STAR.test(b.name)-STAR.test(a.name))||(country(b.id)==='in')-(country(a.id)==='in'));
 }
 async function loadPlaylist(url){
   setStatus('Fetching playlist...');
@@ -158,20 +184,20 @@ async function loadPlaylist(url){
     const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);
     all=parseM3U(await r.text());
     if(!all.length)throw new Error('no playable channels found');
-    src=url;store.set('src',url);buildBands();
-    setStatus(all.length.toLocaleString()+' channels loaded'+(location.protocol==='https:'?' (secure streams only)':''));
+    buildBands();
+    setStatus(all.length.toLocaleString()+' Hindi and Indian channels'+(location.protocol==='https:'?' (secure streams only)':''));
     return true;
   }catch(e){setStatus('Could not load playlist: '+e.message);showMsg('NO PLAYLIST');return false}
 }
 function buildBands(){
-  const counts={};all.forEach(c=>c.groups.forEach(g=>counts[g]=(counts[g]||0)+1));
-  const names=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+  const counts={};all.forEach(c=>c.bands.forEach(g=>counts[g]=(counts[g]||0)+1));
+  const names=BANDS.map(b=>b[0]).filter(n=>counts[n]);
   $('band').innerHTML=['All',...names].map(n=>`<option value="${esc(n)}">${esc(n)} (${(n==='All'?all.length:counts[n]).toLocaleString()})</option>`).join('');
-  const saved=store.get('band','All');setBand(['All',...names].includes(saved)?saved:'All',store.get('idx',0));
+  const saved=store.get('band','Entertainment');setBand(['All',...names].includes(saved)?saved:(names[0]||'All'),store.get('idx',0));
 }
 function setBand(b,i=0){
   band=b;$('band').value=b;store.set('band',b);
-  chans=b==='All'?all:all.filter(c=>c.groups.includes(b));
+  chans=b==='All'?all:all.filter(c=>c.bands.includes(b));
   idx=Math.min(Math.max(0,i),chans.length-1);renderList();
 }
 
@@ -242,7 +268,7 @@ async function power(){
     initAudio();if(audio&&audio.state==='suspended')audio.resume();
     screen.classList.remove('off');screen.classList.add('boot');setTimeout(()=>screen.classList.remove('boot'),600);
     staticOn();
-    if(!all.length&&!(await loadPlaylist(src)))return;
+    if(!all.length&&!(await loadPlaylist(SRC)))return;
     tune(idx);
   }else{
     stopStream();staticOff();showMsg('');osd.classList.add('hide');
@@ -255,7 +281,7 @@ async function power(){
 function setStatus(t){$('status').textContent=t}
 function showMsg(t){msg.textContent=t}
 function showOSD(c){
-  $('osdNum').textContent=String(idx+1).padStart(3,'0');$('osdName').textContent=c.name;$('osdGrp').textContent=band==='All'?c.groups.join(' / '):band;
+  $('osdNum').textContent=String(idx+1).padStart(3,'0');$('osdName').textContent=c.name;$('osdGrp').textContent=band==='All'?c.bands.join(' / '):band;
   osd.classList.remove('hide');clearTimeout(osdTimer);osdTimer=setTimeout(()=>osd.classList.add('hide'),3500);
 }
 function updateDial(){const a=chans.length>1?-140+280*idx/(chans.length-1):0;$('needle').style.transform=`rotate(${a}deg)`}
@@ -281,7 +307,6 @@ $('guideBtn').onclick=openGuide;$('closeGuide').onclick=closeGuide;
 $('guide').onclick=e=>{if(e.target.id==='guide')closeGuide()};
 $('q').oninput=renderList;
 $('list').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;deadRun=0;if(!on)power().then(()=>tune(+b.dataset.i));else tune(+b.dataset.i);closeGuide()};
-$('loadSrc').onclick=async()=>{const u=$('src').value.trim();if(!u)return;all=[];dead.clear();store.set('idx',0);idx=0;if(await loadPlaylist(u)&&on)tune(0)};
 
 /* dial: tap left half = down, right half = up; drag rotates through channels */
 let drag=null;
