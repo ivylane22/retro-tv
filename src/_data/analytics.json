@@ -1,0 +1,13 @@
+{
+  "_readme": "GA4 loads only after the visitor accepts analytics cookies. Leave measurementId empty to disable analytics entirely.",
+  "measurementId": "",
+  "events": {
+    "channelSelect": true,
+    "playback": true,
+    "search": true,
+    "favorites": true,
+    "engagement": true,
+    "adSlotViews": true
+  },
+  "searchTermMaxLength": 40
+}

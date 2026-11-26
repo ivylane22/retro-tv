@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+bodyClass: paper
+---
+<div class="paper-wrap single">
+  <article class="story">
+    <header class="story-head">
+      <h1>{{ title }}</h1>
+      {%- if dek %}<p class="dek">{{ dek }}</p>{% endif %}
+      {%- if showUpdated %}<p class="byline">Last updated <time datetime="{{ site.policiesUpdated }}">{{ site.policiesUpdated | niceDate }}</time></p>{% endif %}
+    </header>
+    <div class="prose">{{ content | safe }}</div>
+  </article>
+</div>

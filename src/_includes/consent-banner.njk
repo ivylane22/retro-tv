@@ -1,0 +1,16 @@
+<div class="consent" id="consent" role="dialog" aria-modal="false" aria-labelledby="consent-title" hidden>
+  <div class="consent-in">
+    <h2 id="consent-title">{{ consent.title }}</h2>
+    <p>{{ consent.body }} <a href="/privacy/">Privacy policy</a>.</p>
+    <form class="consent-choices" id="consent-form">
+      {%- for key, cat in consent.categories %}
+      <label class="toggle"><input type="checkbox" name="{{ key }}"> <span><b>{{ cat.label }}</b> {{ cat.description }}</span></label>
+      {%- endfor %}
+    </form>
+    <div class="consent-actions">
+      <button type="button" class="btn ghost" data-consent="reject">Reject all</button>
+      <button type="button" class="btn ghost" data-consent="save">Save choices</button>
+      <button type="button" class="btn" data-consent="accept">Accept all</button>
+    </div>
+  </div>
+</div>

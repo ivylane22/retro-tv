@@ -1,0 +1,17 @@
+{
+  "_readme": "All monetization settings live here. Set enabled to false to remove every ad slot from the site. No ad code or ad markup is output unless enabled is true AND adsenseClient is set.",
+  "enabled": false,
+  "provider": "adsense",
+  "adsenseClient": "",
+  "showPlaceholders": false,
+  "slots": {
+    "belowTv":   { "enabled": true, "adSlotId": "", "format": "auto", "label": "Below the TV" },
+    "guide":     { "enabled": true, "adSlotId": "", "format": "auto", "label": "Inside the channel guide" },
+    "inArticle": { "enabled": true, "adSlotId": "", "format": "fluid", "layout": "in-article", "label": "Between article paragraphs" },
+    "sidebar":   { "enabled": true, "adSlotId": "", "format": "vertical", "label": "Desktop sidebar" }
+  },
+  "_rights": "Rights gating. Pages that play or link to third-party streams are NOT monetized unless the stream rights are cleared. Every stream in the iptv-org playlist is third-party, so these stay false until you have a licence or written permission.",
+  "allowOnTvPage": false,
+  "allowOnStreamLinkedPages": false,
+  "allowInVideoArea": false
+}

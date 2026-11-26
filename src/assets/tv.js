@@ -1,119 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retro TV</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=VT323&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: warm, playful, late-night living room
-   IDEA: a 1970s walnut console TV with a chunky dial panel
-   PICTURE: the set itself, screen glowing, static between channels
-   COLOUR and TYPE: walnut brown, cream bezel, phosphor green OSD; VT323 + Archivo Narrow
-   LAYOUT: TV centred, control panel to the right (below on phones), channel guide drawer */
-:root{--wood:#5a3a22;--wood2:#3e2716;--bezel:#e8dcc4;--bezel2:#c9b896;--ink:#f3e9d6;--osd:#7dff7a;--room:#1b120c;--accent:#ff7a2f}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:radial-gradient(ellipse at 50% 30%,#3a2618 0%,var(--room) 70%);color:var(--ink);font:16px/1.45 "Archivo Narrow",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
-button,select,input{font:inherit;color:inherit}
-.tv{width:min(1100px,100%);display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px;padding:22px;border-radius:28px;
- background:repeating-linear-gradient(92deg,rgba(0,0,0,.08) 0 3px,transparent 3px 9px),linear-gradient(160deg,var(--wood) 0%,var(--wood2) 100%);
- box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -6px 14px rgba(0,0,0,.5),0 30px 60px rgba(0,0,0,.6)}
-.bezel{background:linear-gradient(145deg,var(--bezel),var(--bezel2));border-radius:22px;padding:18px;box-shadow:inset 0 2px 6px rgba(255,255,255,.5),inset 0 -4px 10px rgba(0,0,0,.25)}
-.screen{position:relative;aspect-ratio:4/3;background:#060806;border-radius:9% / 12%;overflow:hidden;box-shadow:inset 0 0 40px rgba(0,0,0,.9),0 0 0 6px #2a2a2a,0 0 0 8px #111}
-.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.screen canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:0;transition:opacity .15s}
-.screen.tuning canvas{opacity:1}
-.fx{position:absolute;inset:0;pointer-events:none;border-radius:inherit;
- background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
-.glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(130deg,rgba(255,255,255,.09) 0%,transparent 35%)}
-.osd{position:absolute;left:6%;right:6%;top:6%;font-family:VT323,monospace;color:var(--osd);text-shadow:0 0 6px rgba(125,255,122,.8),2px 2px 0 #000;pointer-events:none;transition:opacity .4s}
-.osd .num{font-size:clamp(34px,7vw,64px);line-height:1}
-.osd .name{font-size:clamp(18px,3vw,28px);line-height:1.1;overflow-wrap:anywhere}
-.osd .grp{font-size:clamp(15px,2.2vw,20px);opacity:.8}
-.osd.hide{opacity:0}
-.msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10%;font-family:VT323,monospace;font-size:clamp(22px,4vw,40px);color:#fff;text-shadow:2px 2px 0 #000;pointer-events:none}
-.msg:empty{display:none}
-.screen.off video,.screen.off .osd,.screen.off canvas{visibility:hidden}
-.screen.off::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #9cf;opacity:0;animation:dot 1.2s ease-out}
-@keyframes dot{0%{opacity:1}100%{opacity:0}}
-.screen.boot video,.screen.boot canvas{animation:boot .55s ease-out}
-@keyframes boot{0%{transform:scaleY(.005) scaleX(.6);filter:brightness(4)}60%{transform:scaleY(.08) scaleX(1)}100%{transform:none;filter:none}}
-.brand{margin-top:10px;display:flex;justify-content:space-between;align-items:center;color:#6b5636;font-weight:700;letter-spacing:.02em;font-size:14px}
-.led{width:10px;height:10px;border-radius:50%;background:#3a1a10;box-shadow:inset 0 1px 2px #000}
-.led.on{background:#ff3b1f;box-shadow:0 0 8px #ff3b1f}
-.panel{display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,#2b2b2b,#161616);border-radius:16px;padding:16px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.panel label{font-size:13px;color:#bba98a;display:block;margin-bottom:4px}
-.dial{width:100%;aspect-ratio:1;max-width:130px;margin:0 auto;border-radius:50%;border:0;cursor:grab;touch-action:none;position:relative;
- background:radial-gradient(circle at 35% 30%,#6a6a6a,#1d1d1d 70%);box-shadow:0 6px 12px rgba(0,0,0,.6),inset 0 2px 2px rgba(255,255,255,.2)}
-.dial i{position:absolute;left:50%;top:8%;width:6px;height:30%;margin-left:-3px;border-radius:3px;background:var(--accent);transform-origin:50% 140%;transition:transform .2s}
-.dial:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.row{display:flex;gap:8px}
-.btn{flex:1;min-height:44px;border:0;border-radius:10px;background:linear-gradient(180deg,#e8dcc4,#b9a67f);color:#2a1a0e;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #6b5636}
-.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #6b5636}
-.btn.power{background:linear-gradient(180deg,#ff8a4a,#d9531a);color:#fff;box-shadow:0 3px 0 #7a2a08}
-select,input[type=search],input[type=url]{width:100%;min-height:44px;border-radius:10px;border:1px solid #555;background:#0f0f0f;padding:8px 10px;font-size:16px}
-input[type=range]{width:100%;accent-color:var(--accent);min-height:30px}
-.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:#ddd;min-height:32px}
-.chk input{width:20px;height:20px;accent-color:var(--accent)}
-.status{font-size:13px;color:#a8977a}
-.guide{position:fixed;inset:0;background:rgba(10,6,3,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
-.guide.open{display:flex}
-.sheet{width:min(560px,100%);max-height:85vh;display:flex;flex-direction:column;gap:10px;background:#141414;border-radius:16px;padding:16px;border:1px solid #333}
-.sheet h2{margin:0;font:400 32px/1 VT323,monospace;color:var(--osd)}
-.list{overflow:auto;flex:1;margin:0;padding:0;list-style:none}
-.list li button{width:100%;display:grid;grid-template-columns:56px 32px minmax(0,1fr);gap:10px;align-items:center;text-align:left;min-height:48px;padding:6px 8px;border:0;border-bottom:1px solid #222;background:none;cursor:pointer}
-.list li button:hover,.list li button.cur{background:#232017}
-.list .n{font-family:VT323,monospace;font-size:22px;color:var(--osd);text-align:right}
-.list img{width:32px;height:24px;object-fit:contain}
-.list .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.list .bad{opacity:.4;text-decoration:line-through}
-.hint{margin-top:14px;color:#8a7658;font-size:13px;text-align:center}
-@media(max-width:760px){.tv{grid-template-columns:minmax(0,1fr);padding:14px;gap:14px}.bezel{padding:10px}.panel{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}.panel .dialwrap{grid-row:span 3}.panel .full{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.screen.boot video,.screen.boot canvas{animation:none}.dial i{transition:none}}
-</style>
-</head>
-<body>
-<div class="tv">
-  <div>
-    <div class="bezel">
-      <div class="screen off" id="screen">
-        <video id="video" playsinline></video>
-        <canvas id="noise" width="160" height="120"></canvas>
-        <div class="msg" id="msg"></div>
-        <div class="osd hide" id="osd"><div class="num" id="osdNum"></div><div class="name" id="osdName"></div><div class="grp" id="osdGrp"></div></div>
-        <div class="fx"></div><div class="glare"></div>
-      </div>
-      <div class="brand"><span>CHANNELMASTER 77</span><span class="led" id="led"></span></div>
-    </div>
-  </div>
-  <div class="panel">
-    <div class="dialwrap">
-      <label for="dial" style="text-align:center">Channel</label>
-      <button class="dial" id="dial" aria-label="Channel dial: click or drag to change channel"><i id="needle"></i></button>
-    </div>
-    <div class="row"><button class="btn" id="down" aria-label="Channel down">CH &#9660;</button><button class="btn" id="up" aria-label="Channel up">CH &#9650;</button></div>
-    <div><label for="band">Band</label><select id="band"></select></div>
-    <div><label for="vol">Volume</label><input type="range" id="vol" min="0" max="1" step="0.05" value="0.7"></div>
-    <label class="chk full"><input type="checkbox" id="skip" checked> Skip dead channels</label>
-    <div class="row full"><button class="btn power" id="power">Power</button><button class="btn" id="guideBtn">Guide</button></div>
-    <div class="status full" id="status">Press Power to warm up the tubes.</div>
-  </div>
-</div>
-<p class="hint">Keys: &#8593;/&#8595; channel, G guide, M mute, P power, R random</p>
-
-<div class="guide" id="guide" role="dialog" aria-modal="true" aria-label="Channel guide">
-  <div class="sheet">
-    <div class="row" style="align-items:center"><h2 style="flex:1">TV GUIDE</h2><button class="btn" id="closeGuide" style="flex:0 0 90px">Close</button></div>
-    <input type="search" id="q" placeholder="Search channels" autocomplete="off">
-    <ul class="list" id="list"></ul>
-    <p class="status">Hindi and Indian channels only, from the iptv-org Hindi playlist.</p>
-  </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.19/dist/hls.min.js"></script>
-<script>
 {
 /* ---------- content policy: Hindi / Indian TV only ----------
    Source is iptv-org's Hindi-language playlist (not the worldwide index).
@@ -147,14 +31,20 @@ function isAllowed(c){
 }
 const bandOf=c=>BANDS.filter(b=>c.groups.some(g=>b[1].includes(g))).map(b=>b[0]);
 const TUNE_TIMEOUT=12000;
+const track=(name,params)=>{try{window.rbtvTrack&&window.rbtvTrack(name,params||{})}catch(e){}};
+const BLOCK=window.RBTV_BLOCK||{names:[],urls:[]};
+const blocked=c=>BLOCK.urls.includes(c.url)||BLOCK.names.some(n=>n&&c.name.toLowerCase().includes(String(n).toLowerCase()));
+const norm=s=>String(s).toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g,'').replace(/[^a-z0-9]/g,'');
 const $=id=>document.getElementById(id);
 const screen=$('screen'),video=$('video'),cv=$('noise'),ctx=cv.getContext('2d'),msg=$('msg'),osd=$('osd');
 const store={get(k,d){try{const v=localStorage.getItem('rtv2:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('rtv2:'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-let failCur=null,all=[],band='All',chans=[],idx=0,on=false,hls=null,tuneTimer=null,osdTimer=null,noiseRaf=0,audio=null,noiseGain=null,dead=new Set(),deadRun=0;
+let lastPlayed='',watchTimer=null,failCur=null,all=[],band='All',chans=[],idx=0,on=false,hls=null,tuneTimer=null,osdTimer=null,noiseRaf=0,audio=null,noiseGain=null,dead=new Set(),deadRun=0;
 video.volume=store.get('vol',0.7);$('vol').value=video.volume;
 $('skip').checked=store.get('skip',true);
+let favs=new Set(store.get('favs',[]));
+const isFav=c=>favs.has(norm(c.name));
 
 /* ---------- playlist ---------- */
 function parseM3U(text){
@@ -172,7 +62,7 @@ function parseM3U(text){
       const ok=/^https?:\/\//.test(url)&&!(httpsOnly&&url.startsWith('http:'))&&!/xxx|adult/.test(g);
       const key=(cur.id||cur.name).split('@')[0].toLowerCase();
       const ch={...cur,url};
-      if(ok&&!seen.has(key)&&isAllowed(ch)){seen.add(key);ch.bands=bandOf(ch);out.push(ch)}
+      if(ok&&!seen.has(key)&&isAllowed(ch)&&!blocked(ch)){seen.add(key);ch.bands=bandOf(ch);out.push(ch)}
       cur=null;
     }
   }
@@ -192,12 +82,16 @@ async function loadPlaylist(url){
 function buildBands(){
   const counts={};all.forEach(c=>c.bands.forEach(g=>counts[g]=(counts[g]||0)+1));
   const names=BANDS.map(b=>b[0]).filter(n=>counts[n]);
+  const nf=all.filter(isFav).length;if(nf){names.unshift('Favourites');counts['Favourites']=nf}
   $('band').innerHTML=['All',...names].map(n=>`<option value="${esc(n)}">${esc(n)} (${(n==='All'?all.length:counts[n]).toLocaleString()})</option>`).join('');
+  const want=new URLSearchParams(location.search).get('tune');
+  if(want){const w=norm(want),i=all.findIndex(c=>norm(c.name).startsWith(w))>-1?all.findIndex(c=>norm(c.name).startsWith(w)):all.findIndex(c=>norm(c.name).includes(w));
+    if(i>-1){setBand('All',i);return}setStatus('That channel is not in the free catalog right now.')}
   const saved=store.get('band','Entertainment');setBand(['All',...names].includes(saved)?saved:(names[0]||'All'),store.get('idx',0));
 }
 function setBand(b,i=0){
   band=b;$('band').value=b;store.set('band',b);
-  chans=b==='All'?all:all.filter(c=>c.bands.includes(b));
+  chans=b==='All'?all:b==='Favourites'?all.filter(isFav):all.filter(c=>c.bands.includes(b));
   idx=Math.min(Math.max(0,i),chans.length-1);renderList();
 }
 
@@ -241,7 +135,7 @@ function tune(i,dir=1){
   stopStream();staticOn();showMsg('');showOSD(c);updateDial();markCur();
   const fail=why=>{
     if(chans[idx]!==c)return;
-    dead.add(c.url);renderListMarks();
+    dead.add(c.url);renderListMarks();track('playback_error',{channel_name:c.name,reason:String(why).slice(0,40)});
     if($('skip').checked&&deadRun<25){deadRun++;showMsg('NO SIGNAL');tuneTimer=setTimeout(()=>tune(idx+dir,dir),700)}
     else{deadRun=0;showMsg('NO SIGNAL');setStatus(c.name+': '+why)}
   };
@@ -256,14 +150,17 @@ function tune(i,dir=1){
   }else{video.src=c.url}
   video.play().catch(()=>{});
   setStatus('Tuning '+c.name+'...');
+  updateFav();
+  if(!deadRun)track('channel_select',{channel_name:c.name,band});
 }
-video.addEventListener('playing',()=>{clearTimeout(tuneTimer);deadRun=0;staticOff();showMsg('');const c=chans[idx];if(c){dead.delete(c.url);setStatus('Now showing: '+c.name)}});
+video.addEventListener('playing',()=>{clearTimeout(tuneTimer);deadRun=0;staticOff();showMsg('');const c=chans[idx];if(c){dead.delete(c.url);setStatus('Now showing: '+c.name);if(lastPlayed!==c.url){lastPlayed=c.url;track('playback_start',{channel_name:c.name,band})}}});
 video.addEventListener('waiting',()=>{if(on)staticOn()});
 video.addEventListener('error',()=>{if(on&&!hls&&failCur){clearTimeout(tuneTimer);failCur('cannot play this stream')}});
 
 /* ---------- power ---------- */
 async function power(){
-  on=!on;$('led').classList.toggle('on',on);
+  on=!on;$('led').classList.toggle('on',on);track(on?'tv_power_on':'tv_power_off',{});
+  clearInterval(watchTimer);if(on)watchTimer=setInterval(()=>{if(!video.paused&&video.readyState>2&&!document.hidden)track('watch_progress',{seconds:60,channel_name:(chans[idx]||{}).name,band})},60000);
   if(on){
     initAudio();if(audio&&audio.state==='suspended')audio.resume();
     screen.classList.remove('off');screen.classList.add('boot');setTimeout(()=>screen.classList.remove('boot'),600);
@@ -288,7 +185,7 @@ function updateDial(){const a=chans.length>1?-140+280*idx/(chans.length-1):0;$('
 function renderList(){
   const q=$('q').value.trim().toLowerCase();
   const rows=[];chans.forEach((c,i)=>{if(!q||c.name.toLowerCase().includes(q))rows.push(i)});
-  $('list').innerHTML=rows.slice(0,600).map(i=>{const c=chans[i];return `<li><button data-i="${i}" class="${i===idx?'cur':''}"><span class="n">${i+1}</span>${c.logo?`<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${esc(c.logo)}" onerror="this.style.visibility='hidden'">`:'<span></span>'}<span class="t${dead.has(c.url)?' bad':''}">${esc(c.name)}</span></button></li>`}).join('')
+  $('list').innerHTML=rows.slice(0,600).map(i=>{const c=chans[i];return `<li><button data-i="${i}" class="${i===idx?'cur':''}"><span class="n">${i+1}</span>${c.logo?`<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${esc(c.logo)}" onerror="this.style.visibility='hidden'">`:'<span></span>'}<span class="t${dead.has(c.url)?' bad':''}">${esc(c.name)}</span></button><button class="star" data-fav="${i}" aria-label="${isFav(c)?'Remove from':'Add to'} favourites: ${esc(c.name)}" aria-pressed="${isFav(c)}">${isFav(c)?'&#9733;':'&#9734;'}</button></li>`}).join('')
     +(rows.length>600?`<li class="status" style="padding:10px">Showing 600 of ${rows.length.toLocaleString()}. Search to narrow down.</li>`:'')
     +(!rows.length?'<li class="status" style="padding:10px">No channels match.</li>':'');
 }
@@ -297,16 +194,21 @@ function markCur(){if($('guide').classList.contains('open'))renderList()}
 function openGuide(){$('guide').classList.add('open');renderList();$('q').focus();const cur=$('list').querySelector('.cur');if(cur)cur.scrollIntoView({block:'center'})}
 function closeGuide(){$('guide').classList.remove('open');$('guideBtn').focus()}
 
+function updateFav(){const c=chans[idx],f=c&&isFav(c);$('fav').setAttribute('aria-pressed',!!f);$('fav').innerHTML=(f?'&#9733;':'&#9734;')+' Favourite'}
+function toggleFav(c){if(!c)return;const k=norm(c.name);const adding=!favs.has(k);adding?favs.add(k):favs.delete(k);store.set('favs',[...favs]);
+  track(adding?'favorite_add':'favorite_remove',{channel_name:c.name});const keep=chans[idx];buildBandsKeep(keep);updateFav();setStatus((adding?'Saved ':'Removed ')+c.name+(adding?' to Favourites':' from Favourites'))}
+function buildBandsKeep(keep){const b=band;buildBands();const list=b==='Favourites'&&!all.some(isFav)?'All':b;setBand(list,0);const i=keep?chans.indexOf(keep):-1;if(i>-1)idx=i;renderList()}
+$('fav').onclick=()=>{if(chans[idx])toggleFav(chans[idx])};
 $('power').onclick=power;
 $('up').onclick=()=>{deadRun=0;tune(idx+1,1)};
 $('down').onclick=()=>{deadRun=0;tune(idx-1,-1)};
-$('band').onchange=e=>{setBand(e.target.value,0);deadRun=0;tune(0)};
+$('band').onchange=e=>{setBand(e.target.value,0);deadRun=0;track('band_change',{band:e.target.value});tune(0)};
 $('vol').oninput=e=>{video.volume=+e.target.value;video.muted=false;store.set('vol',video.volume)};
 $('skip').onchange=e=>store.set('skip',e.target.checked);
-$('guideBtn').onclick=openGuide;$('closeGuide').onclick=closeGuide;
+$('guideBtn').onclick=()=>{openGuide();track('guide_open',{})};$('closeGuide').onclick=closeGuide;
 $('guide').onclick=e=>{if(e.target.id==='guide')closeGuide()};
-$('q').oninput=renderList;
-$('list').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;deadRun=0;if(!on)power().then(()=>tune(+b.dataset.i));else tune(+b.dataset.i);closeGuide()};
+let qTimer=null;$('q').oninput=()=>{renderList();clearTimeout(qTimer);qTimer=setTimeout(()=>{const t=$('q').value.trim();if(t.length>1)track('search',{search_term:t.toLowerCase(),results:$('list').querySelectorAll('button[data-i]').length})},1200)};
+$('list').onclick=e=>{const s=e.target.closest('button[data-fav]');if(s){toggleFav(chans[+s.dataset.fav]);renderList();return}const b=e.target.closest('button[data-i]');if(!b)return;deadRun=0;if(!on)power().then(()=>tune(+b.dataset.i));else tune(+b.dataset.i);closeGuide()};
 
 /* dial: tap left half = down, right half = up; drag rotates through channels */
 let drag=null;
@@ -322,11 +224,9 @@ document.addEventListener('keydown',e=>{
   if(k==='arrowup'){e.preventDefault();deadRun=0;tune(idx+1,1)}
   else if(k==='arrowdown'){e.preventDefault();deadRun=0;tune(idx-1,-1)}
   else if(k==='g')openGuide();
+  else if(k==='f'&&chans[idx])toggleFav(chans[idx]);
   else if(k==='p')power();
   else if(k==='m'){video.muted=!video.muted;setStatus(video.muted?'Muted':'Sound on')}
   else if(k==='r'&&chans.length){deadRun=0;tune(Math.random()*chans.length|0)}
 });
 }
-</script>
-</body>
-</html>

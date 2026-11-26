@@ -1,0 +1,103 @@
+{
+  "_readme": "Curated channel notes. A page is built only when verified AND published are both true. verified means every fact below has a source in sources. tuneIn shows a 'Tune in' button that opens the TV on this channel; pages with tuneIn are not monetized unless rights is 'licensed' or monetization.allowOnStreamLinkedPages is true.",
+  "list": [
+    {
+      "slug": "dd-national",
+      "name": "DD National",
+      "verified": true,
+      "published": true,
+      "owner": "Prasar Bharati (Doordarshan)",
+      "launched": "1959 (national service from 1982)",
+      "language": "Hindi",
+      "kind": "Public broadcaster, general entertainment",
+      "summary": "India's public broadcaster and, for most of the 1980s, the only television most Indian homes had.",
+      "body": [
+        "Doordarshan began as an experimental service on 15 September 1959. The national service that became DD National took shape in 1982, the year colour arrived: the Independence Day address on 15 August 1982 was carried live in colour, followed by the Asian Games in Delhi.",
+        "In 1984 the single channel was split into DD-1, the national channel, and DD-2, a city-focused channel. They were renamed DD National and DD Metro in 1993, as satellite channels began competing for viewers.",
+        "For film fans, DD National meant two rituals: Chitrahaar, a half-hour of Hindi film songs, and Rangoli, the Sunday morning film-song show. During the 2020 lockdown, Doordarshan reran its classic serials on DD National and DD Bharati and set new viewership records."
+      ],
+      "tuneIn": true,
+      "tuneQuery": "ddnational",
+      "rights": "unverified",
+      "official": [{ "label": "Prasar Bharati: DD channels", "url": "https://prasarbharati.gov.in/dd-channels-2/" }],
+      "sources": [
+        { "title": "DD National (Wikipedia)", "url": "https://en.wikipedia.org/wiki/DD_National" },
+        { "title": "Doordarshan (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Doordarshan" },
+        { "title": "65 Glorious Years: Doordarshan's Legacy (PIB, Ministry of I&B)", "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/sep/doc2024914394501.pdf" },
+        { "title": "Chitrahaar (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Chitrahaar" }
+      ]
+    },
+    {
+      "slug": "zee-tv",
+      "name": "Zee TV",
+      "verified": true,
+      "published": true,
+      "owner": "Zee Entertainment Enterprises",
+      "launched": "October 1992",
+      "language": "Hindi",
+      "kind": "General entertainment, pay channel",
+      "summary": "The channel that started private Hindi satellite television in India.",
+      "body": [
+        "Zee TV went on air in October 1992 as India's first private Hindi satellite channel. Wikipedia lists the launch as 1 October, while Zee itself marks the anniversary on 2 October. Founder Subhash Chandra has said the idea came while watching CNN's Gulf War coverage and wondering why India had no private satellite channel of its own.",
+        "It began small: about three hours a day, much of it old Hindi films and reruns of Doordarshan serials. Within a few years it had become the channel that defined 1990s Hindi cable TV.",
+        "Today Zee TV is a Hindi pay channel owned by Zee Entertainment Enterprises. It is not in the free catalog this TV plays, so there is no tune-in button here; its shows stream officially on ZEE5."
+      ],
+      "tuneIn": false,
+      "rights": "not-streamed",
+      "official": [{ "label": "ZEE5", "url": "https://www.zee5.com/" }],
+      "sources": [
+        { "title": "Zee TV (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Zee_TV" },
+        { "title": "Zee: 25 years of India's first private satellite channel", "url": "https://www.zee.com/?p=4691" },
+        { "title": "Subhash Chandra interview (Knowledge at Wharton, PDF)", "url": "https://knowledge.wharton.upenn.edu/wp-content/uploads/2022/03/092409_subashchandra.pdf" }
+      ]
+    },
+    {
+      "slug": "starplus",
+      "name": "StarPlus",
+      "verified": true,
+      "published": true,
+      "owner": "JioStar",
+      "launched": "Early 1990s (Hindi-only since July 2000)",
+      "language": "Hindi",
+      "kind": "General entertainment, pay channel",
+      "summary": "Started as an English channel, went fully Hindi in 2000 and launched Kaun Banega Crorepati.",
+      "body": [
+        "StarPlus started out as an English-language channel of imported shows, with Zee TV as the Hindi partner in Star's line-up. That arrangement ended on 31 March 1996, and StarPlus spent the next four years as a mixed Hindi and English channel.",
+        "It became a fully Hindi channel in July 2000 and opened with Kaun Banega Crorepati on 3 July 2000, with Amitabh Bachchan as host. In 2000 StarPlus ranked third behind Zee TV and Sony. KBC became the number one show, and Kyunki Saas Bhi Kabhi Bahu Thi followed close behind.",
+        "StarPlus is now owned by JioStar. A feed of it appears in the free catalog this TV plays, but that is a third-party stream, not an official one. The official home for its shows is JioHotstar."
+      ],
+      "tuneIn": true,
+      "tuneQuery": "starplus",
+      "rights": "third-party",
+      "official": [{ "label": "JioHotstar", "url": "https://www.jiohotstar.com/" }],
+      "sources": [
+        { "title": "StarPlus (Wikipedia)", "url": "https://en.wikipedia.org/wiki/StarPlus" },
+        { "title": "How Kaun Banega Crorepati got off the ground (Scroll)", "url": "https://scroll.in/reel/933309/" },
+        { "title": "STAR Plus relaunch and KBC (World Screen)", "url": "https://worldscreen.com/?p=86525" }
+      ]
+    },
+    {
+      "slug": "sony-entertainment-television",
+      "name": "Sony Entertainment Television",
+      "verified": true,
+      "published": true,
+      "owner": "Sony Pictures Networks India",
+      "launched": "8 October 1995",
+      "language": "Hindi",
+      "kind": "General entertainment, pay channel",
+      "summary": "Sony's entry into Indian TV in 1995, and the third big name of the cable era.",
+      "body": [
+        "Sony Entertainment Television, usually shortened to SET, launched on 8 October 1995 as a Hindi general entertainment channel. It was the first channel from what is now Sony Pictures Networks India.",
+        "Sony Max, a Hindi movie channel, followed in 1999. In 2013 the network launched SonyLIV, which it describes as the first streaming platform from an Indian broadcaster.",
+        "SET is a pay channel and is not in the free catalog this TV plays. Its shows stream officially on SonyLIV."
+      ],
+      "tuneIn": false,
+      "rights": "not-streamed",
+      "official": [{ "label": "SonyLIV", "url": "https://www.sonyliv.com/" }],
+      "sources": [
+        { "title": "Sony Entertainment Television (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sony_Entertainment_Television" },
+        { "title": "Sony Pictures Networks India turns 25 (indiantelevision.com)", "url": "https://indiantelevision.com/news-headline/sony-pictures-networks-india-turns-25/" }
+      ]
+    }
+  ]
+}

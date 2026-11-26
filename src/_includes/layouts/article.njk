@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+bodyClass: paper
+---
+{%- set kind = type or "article" %}
+{%- set crumbs = [{name: "Home", url: "/"}, {name: "Articles", url: "/articles/"}, {name: title, url: page.url}] %}
+<div class="paper-wrap">
+  <article class="story">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/articles/">Articles</a></nav>
+    <header class="story-head">
+      <p class="kicker kicker-{{ kind }}">{{ kind | capitalize }}</p>
+      <h1>{{ title }}</h1>
+      {%- if dek %}<p class="dek">{{ dek }}</p>{% endif %}
+      <p class="byline">By {{ author or site.owner }} · <time datetime="{{ date | isoDate }}">{{ date | niceDate }}</time>{% if updated %} · Updated <time datetime="{{ updated | isoDate }}">{{ updated | niceDate }}</time>{% endif %} · {{ content | readingTime }} min read</p>
+    </header>
+    {%- set inAd %}{% adSlot "inArticle", monetizable, monetization %}{% endset %}
+    <div class="prose">
+      {{ content | afterParagraph(3, inAd) | safe }}
+    </div>
+    {%- if items and items.length %}
+    <ol class="collection">
+      {%- for it in items %}
+      <li><h2>{{ it.title }}</h2>{% if it.year %}<p class="meta">{{ it.year }}{% if it.channel %} · {{ it.channel }}{% endif %}</p>{% endif %}<p>{{ it.note }}</p></li>
+      {%- endfor %}
+    </ol>
+    {%- endif %}
+    {%- if sources and sources.length %}
+    <section class="sources" aria-labelledby="src-h">
+      <h2 id="src-h">Sources</h2>
+      <ul>{% for s in sources %}<li><a href="{{ s.url }}" rel="noopener">{{ s.title }}</a></li>{% endfor %}</ul>
+    </section>
+    {%- endif %}
+    <aside class="tunein">
+      <p>Want the real thing? Switch on the <a href="/">Retro Bollywood TV</a>, or browse the <a href="/channels/">channel notes</a>.</p>
+    </aside>
+  </article>
+  <div class="rail">{% adSlot "sidebar", monetizable, monetization %}
+    <section class="more">
+      <h2>Keep reading</h2>
+      <ul>{% for p in collections.editorial %}{% if p.url != page.url and loop.index0 < 5 %}<li><a href="{{ p.url }}">{{ p.data.title }}</a></li>{% endif %}{% endfor %}
+      {%- for c in channels.list | published %}{% if loop.index0 < 4 %}<li><a href="/channels/{{ c.slug }}/">{{ c.name }}: channel notes</a></li>{% endif %}{% endfor %}</ul>
+    </section>
+  </div>
+</div>

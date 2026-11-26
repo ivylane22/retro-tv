@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+bodyClass: paper
+title: Hindi TV channel notes
+description: Short, sourced histories of the Hindi channels that shaped Indian television, with links to where each one streams officially.
+permalink: /channels/
+monetizable: true
+---
+{%- set list = channels.list | published %}
+<div class="paper-wrap">
+  <section class="story">
+    <header class="story-head">
+      <p class="kicker kicker-channel">Channel notes</p>
+      <h1>The channels behind the remote</h1>
+      <p class="dek">Short, sourced histories of the channels that shaped Hindi television. Each note links to where the channel streams officially.</p>
+    </header>
+    <ul class="cards">
+      {%- for c in list %}
+      <li class="card">
+        <a href="/channels/{{ c.slug }}/"><h2>{{ c.name }}</h2></a>
+        <p class="meta">{{ c.launched }} · {{ c.owner }}</p>
+        <p>{{ c.summary }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="fineprint">We only publish a channel note once every fact in it has a source. More notes are added as they're written.</p>
+  </section>
+  <div class="rail">{% adSlot "sidebar", monetizable, monetization %}</div>
+</div>

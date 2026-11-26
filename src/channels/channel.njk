@@ -1,0 +1,61 @@
+---
+layout: layouts/base.njk
+bodyClass: paper
+pagination:
+  data: channels.list
+  size: 1
+  alias: ch
+  before: function(list) { return list.filter(c => c.verified && c.published); }
+permalink: "/channels/{{ ch.slug }}/"
+eleventyComputed:
+  title: "{{ ch.name }}: history and where to watch"
+  description: "{{ ch.summary }}"
+  monetizable: "{% if not ch.tuneIn or ch.rights == 'licensed' or monetization.allowOnStreamLinkedPages %}true{% endif %}"
+  jsonld:
+    "@context": "https://schema.org"
+    "@type": "WebPage"
+    name: "{{ ch.name }}"
+    description: "{{ ch.summary }}"
+    about:
+      "@type": "TelevisionChannel"
+      name: "{{ ch.name }}"
+      inLanguage: "hi"
+---
+<div class="paper-wrap">
+  <article class="story channel-page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/channels/">Channels</a></nav>
+    <header class="story-head">
+      <p class="kicker kicker-channel">Channel notes</p>
+      <h1>{{ ch.name }}</h1>
+      <p class="dek">{{ ch.summary }}</p>
+    </header>
+    <dl class="facts">
+      <div><dt>Owner</dt><dd>{{ ch.owner }}</dd></div>
+      <div><dt>Launched</dt><dd>{{ ch.launched }}</dd></div>
+      <div><dt>Language</dt><dd>{{ ch.language }}</dd></div>
+      <div><dt>Type</dt><dd>{{ ch.kind }}</dd></div>
+    </dl>
+    <div class="prose">
+      {%- for para in ch.body %}<p>{{ para }}</p>{% endfor %}
+    </div>
+    <div class="watch-row">
+      {%- if ch.tuneIn %}
+      <a class="btn" href="/?tune={{ ch.tuneQuery }}" data-track="tune_in_click" data-channel="{{ ch.name }}">Tune in on the TV</a>
+      {%- endif %}
+      {%- for o in ch.official %}<a class="btn ghost" href="{{ o.url }}" rel="noopener">Official: {{ o.label }}</a>{% endfor %}
+    </div>
+    {%- if ch.tuneIn and ch.rights != 'licensed' %}
+    <p class="fineprint">The tune-in button plays a stream from the public iptv-org list. It is not an official feed, and it may be offline or blocked in your region.</p>
+    {%- endif %}
+    {%- set inAd %}{% adSlot "inArticle", monetizable, monetization %}{% endset %}{{ inAd | safe }}
+    <section class="sources" aria-labelledby="src-h">
+      <h2 id="src-h">Sources</h2>
+      <ul>{% for s in ch.sources %}<li><a href="{{ s.url }}" rel="noopener">{{ s.title }}</a></li>{% endfor %}</ul>
+    </section>
+  </article>
+  <div class="rail">{% adSlot "sidebar", monetizable, monetization %}
+    <section class="more"><h2>More channel notes</h2>
+      <ul>{% for c in channels.list | published %}{% if c.slug != ch.slug %}<li><a href="/channels/{{ c.slug }}/">{{ c.name }}</a></li>{% endif %}{% endfor %}</ul>
+    </section>
+  </div>
+</div>

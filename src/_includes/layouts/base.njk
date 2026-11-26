@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{%- set pageTitle = (title + " | " + site.name) if title else (site.name + ": " + site.tagline) %}
+{%- set pageDesc = description or site.description %}
+{%- set canonical = page.url | absUrl %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<link rel="canonical" href="{{ canonical }}">
+{%- if noindex %}<meta name="robots" content="noindex,follow">{% endif %}
+<meta name="theme-color" content="#1c0b16">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:title" content="{{ title or site.name }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site.ogImage | absUrl }}">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+{%- if jsonld %}
+<script type="application/ld+json">{{ jsonld | json | safe }}</script>
+{%- endif %}
+<script>
+/* Google Consent Mode v2: everything denied until the visitor chooses. Set before any Google tag can load. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+window.RBTV={
+  consent:{{ {version:consent.version,key:consent.storageKey} | json | safe }},
+  ga:{{ {id:analytics.measurementId,events:analytics.events,maxSearch:analytics.searchTermMaxLength} | json | safe }},
+  ads:{{ {client:monetization.adsenseClient if (monetization.enabled and monetizable) else ''} | json | safe }}
+};
+</script>
+<script src="/assets/consent.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
+<script src="/assets/ads.js" defer></script>
+{%- for s in headScripts %}<script src="{{ s }}" defer></script>
+{% endfor %}</head>
+<body class="{{ bodyClass }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="logo" href="/" aria-label="{{ site.name }} home"><span class="bars" aria-hidden="true"></span><span class="logo-word">Retro<b>Bollywood</b>TV</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>Watch</a>
+    <a href="/articles/" {% if page.url.startsWith('/articles') %}aria-current="page"{% endif %}>Articles</a>
+    <a href="/channels/" {% if page.url.startsWith('/channels') %}aria-current="page"{% endif %}>Channels</a>
+    <a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a>
+  </nav>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-brand"><span class="bars" aria-hidden="true"></span>{{ site.name }}</p>
+    <nav class="foot-links" aria-label="Site">
+      <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+      <button type="button" class="linkish" data-open-consent>Cookie settings</button>
+    </nav>
+    <p class="foot-note">Channel streams come from the public iptv-org project and are not hosted here. Channel names and logos belong to their owners.</p>
+  </div>
+</footer>
+{% include "consent-banner.njk" %}
+{%- for s in bodyScripts %}<script src="{{ s }}" defer></script>
+{% endfor %}</body>
+</html>

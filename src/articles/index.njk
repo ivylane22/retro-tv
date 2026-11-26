@@ -1,0 +1,43 @@
+---
+layout: layouts/base.njk
+bodyClass: paper
+title: Articles on retro Hindi TV and Bollywood
+description: Original writing on Doordarshan, the 1990s cable boom, film-song shows and the Hindi TV we grew up with.
+permalink: /articles/
+monetizable: true
+---
+{%- set types = [["all","All"],["article","Articles"],["guide","Guides"],["collection","Collections"]] %}
+<div class="paper-wrap">
+  <section class="story">
+    <header class="story-head">
+      <p class="kicker">The archive</p>
+      <h1>Notes from the antenna era</h1>
+      <p class="dek">Original writing on Doordarshan, the 1990s cable boom and Bollywood on the small screen. Every piece lists its sources.</p>
+    </header>
+    <div class="chips scroll" role="group" aria-label="Filter by type">
+      {%- for t in types %}<button type="button" class="chip" data-filter="{{ t[0] }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ t[1] }}</button>{% endfor %}
+    </div>
+    <ul class="cards" id="article-list">
+      {%- for p in collections.editorial %}
+      <li class="card" data-type="{{ p.data.type or 'article' }}">
+        <p class="kicker kicker-{{ p.data.type or 'article' }}">{{ (p.data.type or 'article') | capitalize }}</p>
+        <a href="{{ p.url }}"><h2>{{ p.data.title }}</h2></a>
+        <p class="meta"><time datetime="{{ p.date | isoDate }}">{{ p.date | niceDate }}</time></p>
+        <p>{{ p.data.description }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="empty-note" id="empty-note" hidden>Nothing here yet in this section.</p>
+  </section>
+  <div class="rail">{% adSlot "sidebar", monetizable, monetization %}</div>
+</div>
+<script>
+{
+  const chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('#article-list .card'),empty=document.getElementById('empty-note');
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    chips.forEach(x=>x.setAttribute('aria-pressed',x===c));
+    let n=0;cards.forEach(k=>{const show=c.dataset.filter==='all'||k.dataset.type===c.dataset.filter;k.hidden=!show;if(show)n++});
+    empty.hidden=n>0;
+  }));
+}
+</script>

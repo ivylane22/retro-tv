@@ -1,0 +1,74 @@
+---
+layout: layouts/base.njk
+bodyClass: den
+description: "Switch on a 1990s-style TV and flip through free Hindi channels: entertainment, Bollywood movies, music, kids, news and devotional. Plus original writing on retro Hindi TV."
+headScripts:
+  - https://cdn.jsdelivr.net/npm/hls.js@1.6.19/dist/hls.min.js
+bodyScripts:
+  - /assets/tv.js
+eleventyComputed:
+  monetizable: "{% if monetization.allowOnTvPage %}true{% endif %}"
+jsonld:
+  "@context": "https://schema.org"
+  "@type": "WebSite"
+  name: "Retro Bollywood TV"
+  url: "https://ivylane22.github.io/retro-tv/"
+---
+<section class="den-stage" aria-label="Retro TV">
+  <h1 class="den-title">Switch on. <span>Flip through Hindi TV like it's 1996.</span></h1>
+  <div class="tv">
+    <div class="cabinet">
+      <div class="screen off" id="screen">
+        <video id="video" playsinline></video>
+        <canvas id="noise" width="160" height="120"></canvas>
+        <div class="msg" id="msg"></div>
+        <div class="osd hide" id="osd"><div class="num" id="osdNum"></div><div class="name" id="osdName"></div><div class="grp" id="osdGrp"></div></div>
+        <div class="fx"></div><div class="glare"></div>
+      </div>
+      <div class="brand"><span class="brand-name">SUPER COLOUR <b>92</b></span><span class="stripe" aria-hidden="true"></span><span class="led" id="led"></span></div>
+    </div>
+    <div class="panel">
+      <div class="dialwrap">
+        <label for="dial">Channel</label>
+        <button class="dial" id="dial" aria-label="Channel dial: tap the right side for next channel, left side for previous"><i id="needle"></i></button>
+      </div>
+      <div class="row"><button class="btn" id="down" aria-label="Channel down">CH &#9660;</button><button class="btn" id="up" aria-label="Channel up">CH &#9650;</button></div>
+      <div><label for="band">Band</label><select id="band"></select></div>
+      <div><label for="vol">Volume</label><input type="range" id="vol" min="0" max="1" step="0.05" value="0.7"></div>
+      <button class="btn fav full" id="fav" aria-pressed="false">&#9734; Favourite</button>
+      <label class="chk full"><input type="checkbox" id="skip" checked> Skip dead channels</label>
+      <div class="row full"><button class="btn power" id="power">Power</button><button class="btn" id="guideBtn">Guide</button></div>
+      <div class="status full" id="status" role="status">Press Power to warm up the set.</div>
+    </div>
+  </div>
+  <p class="hint">Keys: &#8593;/&#8595; channel, G guide, F favourite, M mute, P power, R random</p>
+  {% adSlot "belowTv", monetizable, monetization %}
+</section>
+
+<div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guide-h">
+  <div class="sheet">
+    <div class="row" style="align-items:center"><h2 id="guide-h" style="flex:1">TV GUIDE</h2><button class="btn" id="closeGuide" style="flex:0 0 90px">Close</button></div>
+    <input type="search" id="q" placeholder="Search channels" autocomplete="off" aria-label="Search channels">
+    <ul class="list" id="list"></ul>
+    {% adSlot "guide", monetizable, monetization %}
+    <p class="status">Hindi and Indian channels only, from the public iptv-org Hindi playlist. Streams are not hosted or endorsed by this site.</p>
+  </div>
+</div>
+
+<script>window.RBTV_BLOCK={{ blocklist | json | safe }};if(new URLSearchParams(location.search).get("tune"))document.addEventListener("DOMContentLoaded",()=>{const s=document.getElementById("status");if(s)s.textContent="Press Power to tune in."});</script>
+<section class="den-more band-paper">
+  <div class="den-more-in">
+    <div>
+      <h2>What's on this set</h2>
+      <p>About 270 free Hindi and Indian channels from the public <a href="https://github.com/iptv-org/iptv" rel="noopener">iptv-org</a> list, sorted into bands: entertainment, Bollywood movies, music, kids, news and devotional. Many streams come and go, so the set skips dead channels for you. Star any channel to keep it in a Favourites band on this device.</p>
+      <p>Big pay channels like Zee TV and Sony aren't in any free list. Our <a href="/channels/">channel notes</a> link to where they stream officially.</p>
+    </div>
+    <div>
+      <h2>From the archive</h2>
+      <ul class="mini">
+        {%- for p in collections.editorial %}{% if loop.index0 < 4 %}<li><a href="{{ p.url }}">{{ p.data.title }}</a></li>{% endif %}{% endfor %}
+      </ul>
+      <p><a class="btn ghost" href="/articles/">All articles</a></p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+layout: layouts/page.njk
+title: Contact
+description: How to reach Retro Bollywood TV with corrections, channel removal requests or other questions.
+permalink: /contact/
+monetizable: false
+---
+<p>Corrections, channel removal requests, article ideas or anything else, we read everything.</p>
+{%- if site.contactEmail %}
+<p class="contact-line"><b>Email:</b> <a href="mailto:{{ site.contactEmail }}">{{ site.contactEmail }}</a><br><span class="fineprint">If the link doesn't open your mail app, copy the address above.</span></p>
+{%- else %}
+<p class="contact-line"><b>Open a ticket:</b> <a href="https://github.com/ivylane22/retro-tv/issues/new" rel="noopener">github.com/ivylane22/retro-tv/issues</a></p>
+{%- endif %}
+<h2>Removing a channel</h2>
+<p>If you hold the rights to a channel and want it taken off the TV, include the channel name as it appears in the guide and, if you have it, the stream address. See our <a href="/terms/">Terms</a> for how removals work.</p>
+<h2>Corrections</h2>
+<p>Tell us which page, what's wrong, and a source if you have one. We fix errors and note significant corrections on the page.</p>

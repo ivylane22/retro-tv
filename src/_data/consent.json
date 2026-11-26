@@ -1,0 +1,11 @@
+{
+  "_readme": "Consent banner text and storage. Bump version to ask every visitor again after a policy change. For visitors in the EEA, UK or Switzerland, AdSense requires a Google-certified consent platform; see CONTENT.md.",
+  "version": 1,
+  "storageKey": "rbtv-consent",
+  "title": "Cookies, the honest version",
+  "body": "The TV works without any cookies. With your OK we use Google Analytics to see which channels people watch, and, if ads are switched on, Google AdSense to show ads. You can change this any time from the footer.",
+  "categories": {
+    "analytics": { "label": "Analytics", "description": "Anonymous usage stats through Google Analytics 4." },
+    "ads": { "label": "Advertising", "description": "Google AdSense ads and ad measurement. Personalised ads only if you allow them." }
+  }
+}
