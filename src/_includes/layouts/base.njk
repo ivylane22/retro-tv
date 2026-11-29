@@ -2,7 +2,7 @@
 <html lang="{{ site.language }}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 {%- set pageTitle = (title + " | " + site.name) if title else (site.name + ": " + site.tagline) %}
 {%- set pageDesc = description or site.description %}
 {%- set canonical = page.url | absUrl %}
@@ -70,6 +70,12 @@ window.RBTV={
     <p class="foot-note">Channel streams come from the public iptv-org project and are not hosted here. Channel names and logos belong to their owners.</p>
   </div>
 </footer>
+<nav class="tabbar" aria-label="Main">
+  <a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 3l4 4 4-4"/></svg>Watch</a>
+  <a href="/articles/" {% if page.url.startsWith('/articles') %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>Articles</a>
+  <a href="/channels/" {% if page.url.startsWith('/channels') %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Channels</a>
+  <a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</a>
+</nav>
 {% include "consent-banner.njk" %}
 {%- for s in bodyScripts %}<script src="{{ s }}" defer></script>
 {% endfor %}</body>

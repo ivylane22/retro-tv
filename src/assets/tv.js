@@ -1,35 +1,43 @@
 {
-/* ---------- content policy: Hindi / Indian TV only ----------
-   Source is iptv-org's Hindi-language playlist (not the worldwide index).
-   On top of that, every channel must pass isAllowed() below. There is no
-   user-facing way to load another playlist, so the filter cannot be bypassed. */
-const SRC='https://iptv-org.github.io/iptv/languages/hin.m3u';
-const BANDS=[ /* friendly band -> iptv-org group-titles */
+/* ---------- content policy: Hindi and Punjabi TV only ----------
+   Sources are iptv-org's Hindi and Punjabi language playlists (not the worldwide index).
+   Every channel must also pass isAllowed() below. There is no user-facing way to load
+   another playlist, so the filter cannot be bypassed. Nothing outside iptv-org is used. */
+const SOURCES=[
+  {lang:'hin',url:'https://iptv-org.github.io/iptv/languages/hin.m3u'},
+  {lang:'pan',url:'https://iptv-org.github.io/iptv/languages/pan.m3u'}];
+const BANDS=[ /* friendly band -> iptv-org group-titles ('lang:pan' = any Punjabi-language channel) */
   ['Entertainment',['Entertainment','General','Undefined','Culture','Family','Series','Comedy']],
   ['Bollywood Movies',['Movies','Classic']],
   ['Music',['Music']],
+  ['Punjabi',['lang:pan']],
   ['Kids',['Kids','Animation']],
   ['News',['News','Legislative']],
   ['Devotional',['Religious']]];
-const ALLOWED_GROUPS=new Set(BANDS.flatMap(b=>b[1]));
+const ALLOWED_GROUPS=new Set(BANDS.flatMap(b=>b[1]).filter(g=>!g.startsWith('lang:')));
 /* channels registered outside India are only kept for these groups (StarPlus UK, Colors MENA, Hindi cartoons) */
 const ABROAD_OK=new Set(['Entertainment','Movies','Classic','Music','Kids','Animation','Comedy']);
-/* not Hindi/Indian programming even though tagged Hindi: dubbed foreign feeds, Urdu/Kashmiri/Punjabi diaspora */
-const DENY=/russia|romania|urdu|kashir|apna punjab|\bpunjab(i)? tv\b/i;
-/* well-known Hindi brands are sorted to the top of each band */
-const STAR=/^(star ?plus|star bharat|colou?rs|zee|sony|sab|&tv|dd national|9xm|b4u|zing|mtv|dangal|shemaroo|goldmines|aaj tak|abp news|india tv|ndtv india|news18 india)/i;
+/* Punjabi diaspora channels (Canada, UK, US) may also carry Sikh devotional programming */
+const ABROAD_OK_PAN=new Set([...ABROAD_OK,'Religious']);
+/* not Hindi/Punjabi programming even though tagged so: dubbed foreign feeds, Urdu and Kashmiri channels */
+const DENY=/russia|romania|urdu|kashir/i;
+/* major Indian brands: always allowed (except sports) and sorted to the top of each band */
+const MAJOR=/^(star ?plus|star bharat|star utsav|star gold|colou?rs|zee|sony|sab\b|&tv|and ?tv|dd national|9x|b4u|zing|mtv|dangal|shemaroo|goldmines|aaj tak|abp|india tv|ndtv india|news18 india|republic bharat|ptc|chardikla|pitaara|mh one|balle balle)/i;
 const country=id=>((id||'').match(/\.([a-z]{2})(@|$)/)||[])[1]||'';
 function isAllowed(c){
   if(DENY.test(c.name))return false;
   const gs=c.groups;
-  if(!gs.some(g=>ALLOWED_GROUPS.has(g)))return false;      /* drops sports, shopping, business, lifestyle, etc. */
-  if(gs.some(g=>/xxx|adult|sports|shop/i.test(g)))return false;
+  if(gs.some(g=>/xxx|adult|sports|shop|business/i.test(g))||/sports?\b|business/i.test(c.name))return false;
   const cc=country(c.id);
+  if(cc==='pk')return false;                                 /* Pakistani channels are out of scope */
+  if(MAJOR.test(c.name))return true;                         /* known Indian brands even when iptv-org lists no category */
+  if(!gs.some(g=>ALLOWED_GROUPS.has(g)))return false;        /* drops business, lifestyle, education, etc. */
   if(cc==='in')return true;
-  if(!cc)return gs.every(g=>g!=='Undefined');               /* unknown origin: needs a real category */
-  return gs.some(g=>ABROAD_OK.has(g));                      /* abroad: entertainment only, no foreign news or religion */
+  if(!cc)return gs.every(g=>g!=='Undefined');                /* unknown origin: needs a real category */
+  const ok=c.langs.includes('pan')?ABROAD_OK_PAN:ABROAD_OK;
+  return gs.some(g=>ok.has(g));                              /* abroad: no foreign news */
 }
-const bandOf=c=>BANDS.filter(b=>c.groups.some(g=>b[1].includes(g))).map(b=>b[0]);
+const bandOf=c=>BANDS.filter(b=>b[1].some(g=>g.startsWith('lang:')?c.langs.includes(g.slice(5)):c.groups.includes(g))).map(b=>b[0]);
 const TUNE_TIMEOUT=12000;
 const track=(name,params)=>{try{window.rbtvTrack&&window.rbtvTrack(name,params||{})}catch(e){}};
 const BLOCK=window.RBTV_BLOCK||{names:[],urls:[]};
@@ -47,37 +55,41 @@ let favs=new Set(store.get('favs',[]));
 const isFav=c=>favs.has(norm(c.name));
 
 /* ---------- playlist ---------- */
-function parseM3U(text){
-  const out=[],lines=text.split(/\r?\n/),httpsOnly=location.protocol==='https:';
-  let cur=null;const seen=new Set();
+function parseM3U(text,lang,seen,out){
+  const lines=text.split(/\r?\n/),secure=location.protocol==='https:';
+  let cur=null;
   for(let raw of lines){
     const l=raw.trim();if(!l)continue;
     if(l.startsWith('#EXTINF')){
       const attrs={};l.replace(/([\w-]+)="([^"]*)"/g,(m,k,v)=>{attrs[k]=v});
       const ci=l.lastIndexOf('",');const name=(ci>-1?l.slice(ci+2):l.slice(l.indexOf(',')+1)).trim();
-      cur={name:name||'Unknown',logo:attrs['tvg-logo']||'',id:attrs['tvg-id']||'',groups:(attrs['group-title']||'Undefined').split(';').map(s=>s.trim()).filter(Boolean)};
+      cur={name:name||'Unknown',logo:attrs['tvg-logo']||'',id:attrs['tvg-id']||'',groups:(attrs['group-title']||'Undefined').split(';').map(s=>s.trim()).filter(Boolean),langs:[lang]};
     }else if(l.startsWith('#')){continue}
     else if(cur){
-      const url=l;const g=cur.groups.join(' ').toLowerCase();
-      const ok=/^https?:\/\//.test(url)&&!(httpsOnly&&url.startsWith('http:'))&&!/xxx|adult/.test(g);
+      /* a secure page can't load http:// media, so try the same stream over https; dead ones get skipped */
+      let url=l;if(secure&&url.startsWith('http:'))url='https:'+url.slice(5);
       const key=(cur.id||cur.name).split('@')[0].toLowerCase();
       const ch={...cur,url};
-      if(ok&&!seen.has(key)&&isAllowed(ch)&&!blocked(ch)){seen.add(key);ch.bands=bandOf(ch);out.push(ch)}
+      if(seen.has(key)){const prev=seen.get(key);if(prev&&!prev.langs.includes(lang)){prev.langs.push(lang);prev.bands=bandOf(prev)}}
+      else if(/^https?:\/\//.test(url)&&isAllowed(ch)&&!blocked(ch)){ch.bands=bandOf(ch);seen.set(key,ch);out.push(ch)}
+      else seen.set(key,null);
       cur=null;
     }
   }
-  return out.sort((a,b)=>(STAR.test(b.name)-STAR.test(a.name))||(country(b.id)==='in')-(country(a.id)==='in'));
+  return out;
 }
-async function loadPlaylist(url){
-  setStatus('Fetching playlist...');
+async function loadPlaylist(){
+  setStatus('Fetching channels...');
   try{
-    const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);
-    all=parseM3U(await r.text());
+    const texts=await Promise.allSettled(SOURCES.map(src=>fetch(src.url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()})));
+    const seen=new Map(),out=[];
+    texts.forEach((t,i)=>{if(t.status==='fulfilled')parseM3U(t.value,SOURCES[i].lang,seen,out)});
+    all=out.sort((a,b)=>(MAJOR.test(b.name)-MAJOR.test(a.name))||(country(b.id)==='in')-(country(a.id)==='in'));
     if(!all.length)throw new Error('no playable channels found');
     buildBands();
-    setStatus(all.length.toLocaleString()+' Hindi and Indian channels'+(location.protocol==='https:'?' (secure streams only)':''));
+    setStatus(all.length.toLocaleString()+' Hindi and Punjabi channels');
     return true;
-  }catch(e){setStatus('Could not load playlist: '+e.message);showMsg('प्रसारण बंद है\nNo playlist');return false}
+  }catch(e){setStatus('Could not load channels: '+e.message);showMsg('प्रसारण बंद है\nNo playlist');return false}
 }
 function buildBands(){
   const counts={};all.forEach(c=>c.bands.forEach(g=>counts[g]=(counts[g]||0)+1));
@@ -165,7 +177,7 @@ async function power(){
     initAudio();if(audio&&audio.state==='suspended')audio.resume();
     screen.classList.remove('off');screen.classList.add('boot');setTimeout(()=>screen.classList.remove('boot'),600);
     staticOn();
-    if(!all.length&&!(await loadPlaylist(SRC)))return;
+    if(!all.length&&!(await loadPlaylist()))return;
     tune(idx);
   }else{
     stopStream();staticOff();showMsg('');osd.classList.add('hide');

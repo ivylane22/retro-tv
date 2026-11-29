@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 bodyClass: den
 heroImages: true
-description: "Switch on a 1990s-style TV and flip through free Hindi channels: entertainment, Bollywood movies, music, kids, news and devotional. Plus original writing on retro Hindi TV."
+description: "Switch on a 1990s-style TV and flip through free Hindi and Punjabi channels: entertainment, Bollywood movies, music, Punjabi, kids, news and devotional. Plus original writing on retro Hindi TV."
 headScripts:
   - https://cdn.jsdelivr.net/npm/hls.js@1.6.19/dist/hls.min.js
 bodyScripts:
@@ -42,9 +42,9 @@ jsonld:
         <label for="dial">Channel</label>
         <button class="dial" id="dial" aria-label="Channel dial: tap the right side for next channel, left side for previous"><i id="needle"></i></button>
       </div>
-      <div class="row"><button class="btn" id="down" aria-label="Channel down">CH &#9660;</button><button class="btn" id="up" aria-label="Channel up">CH &#9650;</button></div>
-      <div><label for="band">Band</label><select id="band"></select></div>
-      <div><label for="vol">Volume</label><input type="range" id="vol" min="0" max="1" step="0.05" value="0.7"></div>
+      <div class="row ch-row"><button class="btn" id="down" aria-label="Channel down">CH &#9660;</button><button class="btn" id="up" aria-label="Channel up">CH &#9650;</button></div>
+      <div class="band-wrap"><label for="band">Band</label><select id="band"><option>Switch on to pick a band</option></select></div>
+      <div class="vol-wrap"><label for="vol">Volume</label><input type="range" id="vol" min="0" max="1" step="0.05" value="0.7"></div>
       <button class="btn fav full" id="fav" aria-pressed="false">&#9734; Favourite</button>
       <label class="chk full"><input type="checkbox" id="skip" checked> Skip dead channels</label>
       <div class="row full"><button class="btn power" id="power">Power</button><button class="btn" id="guideBtn">Guide</button></div>
@@ -52,7 +52,7 @@ jsonld:
       <div class="status full" id="status" role="status">Press Power to warm up the set.</div>
     </div>
   </div>
-  <p class="hint">Keys: &#8593;/&#8595; channel, G guide, F full screen, S favourite, M mute, P power, R random</p>
+  <p class="hint keys-hint">Keys: &#8593;/&#8595; channel, G guide, F full screen, S favourite, M mute, P power, R random</p>
   {% adSlot "belowTv", monetizable, monetization %}
 </section>
 </div>
@@ -63,7 +63,7 @@ jsonld:
     <input type="search" id="q" placeholder="Search channels" autocomplete="off" aria-label="Search channels">
     <ul class="list" id="list"></ul>
     {% adSlot "guide", monetizable, monetization %}
-    <p class="status">Hindi and Indian channels only, from the public iptv-org Hindi playlist. Streams are not hosted or endorsed by this site.</p>
+    <p class="status">Hindi and Punjabi channels only, from the public iptv-org playlists. Streams are not hosted or endorsed by this site.</p>
   </div>
 </div>
 
@@ -80,8 +80,8 @@ jsonld:
   <div class="den-more-in">
     <div>
       <h2>What's on this set</h2>
-      <p>About 270 free Hindi and Indian channels from the public <a href="https://github.com/iptv-org/iptv" rel="noopener">iptv-org</a> list, sorted into bands: entertainment, Bollywood movies, music, kids, news and devotional. Many streams come and go, so the set skips dead channels for you. Star any channel to keep it in a Favourites band on this device.</p>
-      <p>Big pay channels like Zee TV and Sony aren't in any free list. Our <a href="/channels/">channel notes</a> link to where they stream officially.</p>
+      <p>Hundreds of free Hindi and Punjabi channels from the public <a href="https://github.com/iptv-org/iptv" rel="noopener">iptv-org</a> list, sorted into bands: entertainment, Bollywood movies, music, Punjabi, kids, news and devotional. Many streams come and go, so the set skips dead channels for you. Star any channel to keep it in a Favourites band on this device.</p>
+      <p>Some big pay channels, like Zee TV, Sony SAB and Star Gold, aren't in any free list. Our <a href="/channels/">channel notes</a> link to where they stream officially.</p>
     </div>
     <div>
       <h2>From the archive</h2>

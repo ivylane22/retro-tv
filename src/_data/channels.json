@@ -19,12 +19,29 @@
       "tuneIn": true,
       "tuneQuery": "ddnational",
       "rights": "unverified",
-      "official": [{ "label": "Prasar Bharati: DD channels", "url": "https://prasarbharati.gov.in/dd-channels-2/" }],
+      "official": [
+        {
+          "label": "Prasar Bharati: DD channels",
+          "url": "https://prasarbharati.gov.in/dd-channels-2/"
+        }
+      ],
       "sources": [
-        { "title": "DD National (Wikipedia)", "url": "https://en.wikipedia.org/wiki/DD_National" },
-        { "title": "Doordarshan (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Doordarshan" },
-        { "title": "65 Glorious Years: Doordarshan's Legacy (PIB, Ministry of I&B)", "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/sep/doc2024914394501.pdf" },
-        { "title": "Chitrahaar (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Chitrahaar" }
+        {
+          "title": "DD National (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/DD_National"
+        },
+        {
+          "title": "Doordarshan (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Doordarshan"
+        },
+        {
+          "title": "65 Glorious Years: Doordarshan's Legacy (PIB, Ministry of I&B)",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/sep/doc2024914394501.pdf"
+        },
+        {
+          "title": "Chitrahaar (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Chitrahaar"
+        }
       ]
     },
     {
@@ -44,11 +61,25 @@
       ],
       "tuneIn": false,
       "rights": "not-streamed",
-      "official": [{ "label": "ZEE5", "url": "https://www.zee5.com/" }],
+      "official": [
+        {
+          "label": "ZEE5",
+          "url": "https://www.zee5.com/"
+        }
+      ],
       "sources": [
-        { "title": "Zee TV (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Zee_TV" },
-        { "title": "Zee: 25 years of India's first private satellite channel", "url": "https://www.zee.com/?p=4691" },
-        { "title": "Subhash Chandra interview (Knowledge at Wharton, PDF)", "url": "https://knowledge.wharton.upenn.edu/wp-content/uploads/2022/03/092409_subashchandra.pdf" }
+        {
+          "title": "Zee TV (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zee_TV"
+        },
+        {
+          "title": "Zee: 25 years of India's first private satellite channel",
+          "url": "https://www.zee.com/?p=4691"
+        },
+        {
+          "title": "Subhash Chandra interview (Knowledge at Wharton, PDF)",
+          "url": "https://knowledge.wharton.upenn.edu/wp-content/uploads/2022/03/092409_subashchandra.pdf"
+        }
       ]
     },
     {
@@ -69,11 +100,25 @@
       "tuneIn": true,
       "tuneQuery": "starplus",
       "rights": "third-party",
-      "official": [{ "label": "JioHotstar", "url": "https://www.jiohotstar.com/" }],
+      "official": [
+        {
+          "label": "JioHotstar",
+          "url": "https://www.jiohotstar.com/"
+        }
+      ],
       "sources": [
-        { "title": "StarPlus (Wikipedia)", "url": "https://en.wikipedia.org/wiki/StarPlus" },
-        { "title": "How Kaun Banega Crorepati got off the ground (Scroll)", "url": "https://scroll.in/reel/933309/" },
-        { "title": "STAR Plus relaunch and KBC (World Screen)", "url": "https://worldscreen.com/?p=86525" }
+        {
+          "title": "StarPlus (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/StarPlus"
+        },
+        {
+          "title": "How Kaun Banega Crorepati got off the ground (Scroll)",
+          "url": "https://scroll.in/reel/933309/"
+        },
+        {
+          "title": "STAR Plus relaunch and KBC (World Screen)",
+          "url": "https://worldscreen.com/?p=86525"
+        }
       ]
     },
     {
@@ -89,15 +134,27 @@
       "body": [
         "Sony Entertainment Television, usually shortened to SET, launched on 8 October 1995 as a Hindi general entertainment channel. It was the first channel from what is now Sony Pictures Networks India.",
         "Sony Max, a Hindi movie channel, followed in 1999. In 2013 the network launched SonyLIV, which it describes as the first streaming platform from an Indian broadcaster.",
-        "SET is a pay channel and is not in the free catalog this TV plays. Its shows stream officially on SonyLIV."
+        "SET is a pay channel. A feed of it appears in the free catalog this TV plays, but that is a third-party stream, not an official one, and it often won't load. The official home for its shows is SonyLIV."
       ],
-      "tuneIn": false,
-      "rights": "not-streamed",
-      "official": [{ "label": "SonyLIV", "url": "https://www.sonyliv.com/" }],
+      "tuneIn": true,
+      "rights": "third-party",
+      "official": [
+        {
+          "label": "SonyLIV",
+          "url": "https://www.sonyliv.com/"
+        }
+      ],
       "sources": [
-        { "title": "Sony Entertainment Television (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sony_Entertainment_Television" },
-        { "title": "Sony Pictures Networks India turns 25 (indiantelevision.com)", "url": "https://indiantelevision.com/news-headline/sony-pictures-networks-india-turns-25/" }
-      ]
+        {
+          "title": "Sony Entertainment Television (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Sony_Entertainment_Television"
+        },
+        {
+          "title": "Sony Pictures Networks India turns 25 (indiantelevision.com)",
+          "url": "https://indiantelevision.com/news-headline/sony-pictures-networks-india-turns-25/"
+        }
+      ],
+      "tuneQuery": "sonyentertainmenttelevision"
     }
   ]
 }

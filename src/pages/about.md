@@ -9,13 +9,13 @@ monetizable: true
 
 ## What this is
 
-Retro Bollywood TV is a 1990s-style television in your browser. Press Power, turn the dial, and it flips through free Hindi and Indian channels sorted into bands: entertainment, Bollywood movies, music, kids, news and devotional.
+Retro Bollywood TV is a 1990s-style television in your browser. Press Power, turn the dial, and it flips through free Hindi and Punjabi channels sorted into bands: entertainment, Bollywood movies, music, Punjabi, kids, news and devotional.
 
 Alongside the TV we publish original writing about Hindi television history: Doordarshan, the cable boom, film-song shows and the channels behind them.
 
 ## Where the channels come from
 
-The TV plays streams listed in the public [iptv-org](https://github.com/iptv-org/iptv) project's Hindi playlist. We don't host, record or re-transmit any stream; your browser connects to each stream directly. We filter that list so only Hindi and Indian channels appear, and we remove channels on request (see [Terms](/terms/)).
+The TV plays streams listed in the public [iptv-org](https://github.com/iptv-org/iptv) project's Hindi and Punjabi playlists. We don't host, record or re-transmit any stream; your browser connects to each stream directly. We filter that list so only Hindi and Punjabi channels appear, and we remove channels on request (see [Terms](/terms/)).
 
 Many listed streams are not official feeds from the broadcaster. Where a channel has an official streaming home, our [channel notes](/channels/) link to it, and we'd encourage you to watch there.
 
